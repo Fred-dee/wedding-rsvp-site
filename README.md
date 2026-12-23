@@ -1,27 +1,76 @@
 # Fred & Jamie — Wedding RSVP Website
 
 ## Project Overview
-This project is a responsive single-page RSVP website created for a wedding, featuring a beautiful modern design with refined aesthetics, smooth animations, and form validation. The backend is powered by Google Apps Script, while the frontend is built with React using Tailwind CSS.
 
-### Features
-- Hero section with animations and photo frame
-- "Our Story" section with placeholders for gallery images and captions
-- RSVP form with live lookup, validation, duplicate handling, and auto-updates
-- Responsive design for mobile and desktop users
-- Smooth scroll and elegant motion effects
-
-## Technologies Used
-- **Frontend:** React, Tailwind CSS, Framer Motion
-- **Backend:** Google Apps Script
-- **Deployment:** Google Sheets integration (for storing RSVPs)
+This is a responsive, single-page wedding RSVP website built to provide an elegant user experience for guests and hosts. Guests can RSVP for events, update their responses, and enjoy a beautiful interface with subtle animations and minimalist design. Data is securely stored in a Google Sheet using Google Apps Script as the backend/middleware for API calls.
 
 ---
 
-## Getting Started
+## Current Features
 
-### Prerequisites
-- **Node.js**: Version 16.x or greater
-- **Yarn**: Install via `npm install -g yarn`
+### 1. **Frontend**
+- Built with **React** and styled using **Tailwind CSS** for a modern and responsive user interface.
+- Key sections:
+  - **Hero**: A beautiful intro with a photo frame of the couple and subtle ornaments.
+  - **Our Story / Gallery**: Placeholder slots for story photos with captions.
+  - **RSVP Form**:
+    - Users can RSVP by submitting their first name, last name, and event attendance preferences.
+    - Guests can prefill their previous responses using an automatic look-up system.
+    - Error handling for invalid inputs or missing selections.
+    - Real-time form feedback with clear inline messages, duplicate prompts, and confirmation messages.
+  - **Interactive UI Components:** Input fields, calendars, checkboxes, toast notifications, and more make the experience seamless and user-friendly.
+- Fully responsive across devices (desktop, tablet, and mobile).
+
+### 2. **Middleware (Google Apps Script)**
+- Replaces traditional backend functionality by:
+  - Fetching (GET) existing RSVP details from a Google Sheet based on guest names.
+  - Storing or updating (POST) new RSVP responses.
+- Lightweight integration ensuring fast and secure communication between the frontend and Google Sheets database.
+
+### 3. **Dynamic Petals Animation**
+- An interactive animation of petals flowing across the screen, with randomized placement and movement for a visually dynamic experience.
+
+---
+
+## Technologies Used
+
+### Frontend
+- **React**: Component-driven UI.
+- **Tailwind CSS**: Utility-first CSS framework for styling.
+- **JavaScript (ES6+ features)**.
+
+### Middleware
+- **Google Apps Script**: API handling and direct integration with Google Sheets for data storage.
+
+### Build/Configuration Tools
+- **Craco**: Configuration override for Create React App (`craco.config.js`).
+- **PostCSS**: CSS transformations for styling enhancements.
+- **Yarn**: For dependency and package management.
+
+---
+
+## How It Works
+
+1. **RSVP Process**:
+   - Guests fill in their first name, last name, and attendance preferences in the form.
+   - The app checks with Google Apps Script for an existing RSVP:
+     - If found, previous details prefill the form and guests can update their response.
+     - If not, a new RSVP is submitted.
+   - The form validates all inputs and ensures at least one event is selected.
+   - Feedback is provided via loading states, success confirmations, and error messages.
+
+2. **Data Handling**:
+   - RSVP data (first name, surname, attendance prefs) is securely stored in a Google Sheet.
+   - Input sanitization and duplicate protection ensure data integrity.
+
+3. **Animation**:
+   - Subtle petal animations visually enhance the website, with fully randomized placement and motion.
+
+---
+
+## Folder Structure
+
+The current structure reflects the separation of concerns with clearly defined modules and responsibilities:
 - **Google Apps Script setup**: With Google Sheets, you’ll need to configure the backend as detailed in `/apps-script/SETUP.md`.
 
 ---
