@@ -3,7 +3,76 @@ export const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzP78quqbe
 
 export const COUPLE = { first: "Fred", second: "Jamie" };
 
+// ---------------------------------------------------------------------------
+// Everything in [square brackets] below is a placeholder: replace it with the
+// real details. Nothing outside this file needs to change.
+// ---------------------------------------------------------------------------
+
+// Keep `key` as it is: it links each event to its column in the Google Sheet.
+//   date       "YYYY-MM-DD", or null while undecided (hides "Add to calendar")
+//   start/end  24-hour "HH:MM" for the calendar file, or null for an all-day entry
+//   address    the written address, or a map link (shown as "View on map")
+//   mapUrl     a Google Maps link that makes the written address clickable, or ""
+//   schedule   the running order, shown under "More details"; [] hides it
+//   travel     travel and accommodation notes, same place; [] hides them
+//              `links` is optional: [{ label: "Hotel name", url: "https://..." }]
 export const EVENTS = [
-  { key: "july10", label: "July 10, 2027", full: "July 10, 2027", note: "The ceremony" },
-  { key: "december", label: "December 2027", full: "December 2027 (Date TBC)", note: "Date TBC" },
+  {
+    key: "july10",
+    label: "July 10, 2027",
+    full: "July 10, 2027",
+    note: "Traditional Ceremony",
+    date: "2027-07-10",
+    start: null,
+    end: null,
+    time: "13:00 SAST",
+    venue: "Dilapisho Family Home",
+    address: "34 Bornite Rd, Carletonville, 2499, Gauteng, South Africa",
+    dressCode: "Cultural Traditional Attire",
+    mapUrl: "https://maps.app.goo.gl/1LBbKgpyNYdHbxon9",
+    schedule: [
+      { time: "[Time]", title: "[Guests arrive]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Ceremony]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Reception]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Dinner]", text: "[A short note for guests]" },
+    ],
+    travel: [
+      { title: "Getting there", text: "[Directions, nearest airport or station]", links: [] },
+      { title: "Parking", text: "[Where to park, and any drop-off point]", links: [] },
+      { title: "Where to stay", text: "[Suggested places to stay near the venue]", links: [] },
+    ],
+  },
+  {
+    key: "december",
+    label: "December 2027",
+    full: "December 2027 (Date TBC)",
+    note: "Date TBC (White Wedding)",
+    date: null,
+    start: null,
+    end: null,
+    time: "[Time to be confirmed]",
+    venue: "Valverde Eco Hotel",
+    address: "Valverde Eco Hotel",
+    dressCode: "Suit & Tie",
+    mapUrl: "https://maps.app.goo.gl/fGYjpQiXLjLNVMty5",
+    schedule: [
+      { time: "[Time]", title: "[Guests arrive]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Ceremony]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Reception]", text: "[A short note for guests]" },
+      { time: "[Time]", title: "[Dinner]", text: "[A short note for guests]" },
+    ],
+    travel: [
+      { title: "Getting there", text: "[Directions, nearest airport or station]", links: [] },
+      { title: "Parking", text: "[Where to park, and any drop-off point]", links: [] },
+      { title: "Where to stay", text: "[Suggested places to stay near the venue]", links: [] },
+    ],
+  },
+];
+
+export const FAQS = [
+  { q: "Can I change my RSVP later?", a: "Yes. Enter the same name in the RSVP form, and we will find your response so you can update it." },
+  { q: "Can I bring a plus-one?", a: "Please note we have sent invitations to all guests individually. Should you wish to bring a plus-one, please contact us" },
+  { q: "Are children welcome?", a: "Kids above 12 years of age are welcome to the celebration on the 10th of July, please reach out to us directly so we can account for the children" },
+  { q: "What should I wear?", a: "Please see the dress code on each celebration's card." },
+  { q: "Do you have a gift registry?", a: "We are very fortunate to have most of what we need. If you do wish to gift us, a monetary donation would be appreciated." },
 ];

@@ -22,7 +22,7 @@ export const HeroFrame = ({progress}) => {
             <motion.figure className="hero-frame" style={{rotateX: rx, rotateY: ry}} data-testid="hero-photo-frame">
                 <div className="frame-inner arch aspect-[4/5] relative overflow-hidden">
                     <img
-                        src="/couples-photo-hero-section.jpg"
+                        src={`${process.env.PUBLIC_URL}/couples-photo-hero-section.jpg`}
                         alt="Fred and Jamie"
                         className="absolute inset-0 w-full h-full object-cover rounded-[999px_999px_4px_4px]"
                     />

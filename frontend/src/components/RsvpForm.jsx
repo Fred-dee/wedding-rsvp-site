@@ -4,6 +4,8 @@ import {EVENTS} from "@/config";
 import {EventOption, Field, Notice} from "@/components/FormParts";
 import {DuplicatePrompt} from "@/components/DuplicatePrompt";
 
+const DECLINE = { key: "declined", label: "Sorry, I can't attend", note: "We will miss you" };
+
 export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit, isUpdate }) => {
   const busy = phase === "submitting";
   const onSubmit = (e) => {
@@ -25,11 +27,14 @@ export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit
       </div>
 
       <fieldset className="mt-2">
-        <legend className="field-label mb-4">I will attend</legend>
+        <legend className="field-label mb-4">Will you join us?</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           {EVENTS.map((ev) => (
             <EventOption key={ev.key} ev={ev} checked={form[ev.key]} onChange={update} />
           ))}
+          <div className="sm:col-span-2">
+            <EventOption ev={DECLINE} checked={form.declined} onChange={update} />
+          </div>
         </div>
         {errors.events && <p className="field-error" role="alert" data-testid="rsvp-events-error">{errors.events}</p>}
       </fieldset>

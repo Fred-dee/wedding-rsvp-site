@@ -13,8 +13,11 @@ This is a responsive, single-page wedding RSVP website built to provide an elega
 - Key sections:
   - **Hero**: A beautiful intro with a photo frame of the couple and subtle ornaments.
   - **Our Story / Gallery**: Placeholder slots for story photos with captions.
+  - **Celebrations**: A card per event with time, venue and dress code, with a clickable address and an add-to-calendar button once those details are set.
+  - **More details**: A pop-up per event with its own schedule and travel notes, which can be shared directly by adding `#july10` or `#december` to the site address.
+  - **FAQ**.
   - **RSVP Form**:
-    - Users can RSVP by submitting their first name, last name, and event attendance preferences.
+    - Users can RSVP by submitting their first name, last name, and event attendance preferences, or by letting the couple know they can't attend.
     - Guests can prefill their previous responses using an automatic look-up system.
     - Error handling for invalid inputs or missing selections.
     - Real-time form feedback with clear inline messages, duplicate prompts, and confirmation messages.
@@ -56,7 +59,7 @@ This is a responsive, single-page wedding RSVP website built to provide an elega
    - The app checks with Google Apps Script for an existing RSVP:
      - If found, previous details prefill the form and guests can update their response.
      - If not, a new RSVP is submitted.
-   - The form validates all inputs and ensures at least one event is selected.
+   - The form validates all inputs and ensures the guest has chosen an event or declined.
    - Feedback is provided via loading states, success confirmations, and error messages.
 
 2. **Data Handling**:
@@ -101,6 +104,12 @@ The current structure reflects the separation of concerns with clearly defined m
    ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser to view the site.
+
+---
+
+### Editing the Content
+
+Event details, the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Text in `[square brackets]` is a placeholder to replace.
 
 ---
 
