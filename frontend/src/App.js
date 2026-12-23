@@ -1,0 +1,50 @@
+import {useEffect} from "react";
+import Lenis from "lenis";
+import "@/App.css";
+import {Footer, Nav} from "@/components/Chrome";
+import {Hero} from "@/components/Hero";
+import {Marquee} from "@/components/Marquee";
+import {Story} from "@/components/Story";
+import {RsvpSection} from "@/components/RsvpSection";
+
+function useSmoothScroll() {
+  useEffect(() => {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    let id;
+    const raf = (t) => {
+      lenis.raf(t);
+      id = requestAnimationFrame(raf);
+    };
+    id = requestAnimationFrame(raf);
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      lenis.scrollTo(a.getAttribute("href"), { offset: -20 });
+    };
+    document.addEventListener("click", onClick);
+    return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener("click", onClick);
+      lenis.destroy();
+    };
+  }, []);
+}
+
+function App() {
+  useSmoothScroll();
+  return (
+    <div className="paper">
+      <Nav />
+      <main>
+        <Hero />
+        <Marquee />
+        <Story />
+        <RsvpSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
