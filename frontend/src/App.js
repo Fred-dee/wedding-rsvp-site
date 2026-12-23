@@ -5,11 +5,18 @@ import {Footer, Nav} from "@/components/Chrome";
 import {Hero} from "@/components/Hero";
 import {Marquee} from "@/components/Marquee";
 import {Story} from "@/components/Story";
+import {Celebrations} from "@/components/Celebrations";
+import {Faq} from "@/components/Faq";
 import {RsvpSection} from "@/components/RsvpSection";
 
 function useSmoothScroll() {
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      // Leave scrolling to the browser while a pop-up has the page locked.
+      prevent: () => document.body.hasAttribute("data-scroll-locked"),
+    });
     let id;
     const raf = (t) => {
       lenis.raf(t);
@@ -40,6 +47,8 @@ function App() {
         <Hero />
         <Marquee />
         <Story />
+        <Celebrations />
+        <Faq />
         <RsvpSection />
       </main>
       <Footer />

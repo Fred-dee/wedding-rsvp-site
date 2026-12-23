@@ -20,11 +20,12 @@ function clean_(s) { return String(s || '').trim().replace(/\s+/g, ' '); }
 function key_(first, last) { return (clean_(first) + '|' + clean_(last)).toLowerCase(); }
 function json_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
 
+// Matches on the two name columns, ignoring capitals and extra spaces.
 function findRow_(sh, key) {
   const last = sh.getLastRow();
   if (last < 2) return -1;
-  const keys = sh.getRange(2, 5, last - 1, 1).getValues();
-  for (let i = 0; i < keys.length; i++) if (keys[i][0] === key) return i + 2;
+  const names = sh.getRange(2, 1, last - 1, 2).getValues();
+  for (let i = 0; i < names.length; i++) if (key_(names[i][0], names[i][1]) === key) return i + 2;
   return -1;
 }
 
@@ -33,17 +34,8 @@ function readChoices_(sh, row) {
   return { july10: v[0] === true, december: v[1] === true };
 }
 
-/**
- * Sanitizes input to prevent formula injection in Google Sheets.
- * Adds a single quote before any formula-like strings.
- * @param {string} input - Input string to sanitize
- * @return {string} - Sanitized input
- */
-function sanitizeInput(input) {
-  if (!input) return ""; // Handle empty inputs safely
-  // Prefix potentially dangerous inputs with a single quote
-  return input.replace(/^[=+\-@]/, "'");
-}
+// Stores text literally, so a name starting with "=" (or similar) can't run as a formula.
+function text_(s) { return /^[=+\-@']/.test(s) ? "'" + s : s; }
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -55,19 +47,37 @@ function doGet(e) {
   return json_({ found: true, july10: c.july10, december: c.december });
 }
 
+/**
+ * Saves an RSVP. Both events false means the guest can't attend.
+ * Returns status "created", "updated", "duplicate" (with the existing choices) or "error".
+ */
 function doPost(e) {
-  const params = JSON.parse(e.postData.contents);
+  const p = JSON.parse(e.postData.contents);
+  const first = clean_(p.firstName);
+  const last = clean_(p.surname);
+  if (!first || !last) return json_({ status: 'error', message: 'First name and surname are required.' });
+  const july10 = p.july10 === true;
+  const december = p.december === true;
 
-  // Sanitize each input from the payload
-  const sanitizedFirstName = sanitizeInput(params.firstName);
-  const sanitizedSurname = sanitizeInput(params.surname);
-  const sanitizedJuly10 = sanitizeInput(params.july10);
-  const sanitizedDecember = sanitizeInput(params.december);
-
-  // Example: Insert sanitized data into a Google Sheet
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("RSVPs");
-  sheet.appendRow([sanitizedFirstName, sanitizedSurname, sanitizedJuly10, sanitizedDecember, new Date()]);
-  
-  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
-                       .setMimeType(ContentService.MimeType.JSON);
+  // One save at a time, so two quick submissions can't create two rows.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheet_();
+    const key = key_(first, last);
+    const row = findRow_(sh, key);
+    const now = new Date();
+    if (row < 0) {
+      sh.appendRow([text_(first), text_(last), july10, december, text_(key), now, now]);
+      SpreadsheetApp.flush();
+      return json_({ status: 'created' });
+    }
+    if (p.confirmUpdate !== true) return json_({ status: 'duplicate', existing: readChoices_(sh, row) });
+    sh.getRange(row, 3, 1, 2).setValues([[july10, december]]);
+    sh.getRange(row, 7).setValue(now);
+    SpreadsheetApp.flush();
+    return json_({ status: 'updated' });
+  } finally {
+    lock.releaseLock();
+  }
 }

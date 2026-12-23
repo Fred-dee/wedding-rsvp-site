@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {EVENTS} from "@/config";
 import {isConnected, lookupRsvp, submitRsvp} from "@/lib/rsvpApi";
 
-const EMPTY = { firstName: "", surname: "", july10: false, december: false };
+const EMPTY = { firstName: "", surname: "", july10: false, december: false, declined: false };
 
 export function useRsvp() {
   const [form, setForm] = useState(EMPTY);
@@ -26,7 +26,7 @@ export function useRsvp() {
       try {
         const d = await lookupRsvp(fn, sn, ctrl.signal);
         if (d?.found) {
-          setForm((f) => ({ ...f, july10: !!d.july10, december: !!d.december }));
+          setForm((f) => ({ ...f, july10: !!d.july10, december: !!d.december, declined: !d.july10 && !d.december }));
           setLookup("found");
         } else setLookup("none");
       } catch (e) {
@@ -40,8 +40,15 @@ export function useRsvp() {
   }, [fn, sn, connected]);
 
   const update = (field, value) => {
-    setForm((f) => ({ ...f, [field]: value }));
-    setErrors((e) => ({ ...e, [field]: undefined, events: field in { july10: 1, december: 1 } ? undefined : e.events }));
+    const isEvent = EVENTS.some((ev) => ev.key === field);
+    setForm((f) => {
+      const next = { ...f, [field]: value };
+      // Declining and attending are mutually exclusive.
+      if (value && field === "declined") EVENTS.forEach((ev) => { next[ev.key] = false; });
+      if (value && isEvent) next.declined = false;
+      return next;
+    });
+    setErrors((e) => ({ ...e, [field]: undefined, events: isEvent || field === "declined" ? undefined : e.events }));
     if (phase !== "form" && phase !== "submitting") setPhase("form");
   };
 
@@ -49,7 +56,7 @@ export function useRsvp() {
     const e = {};
     if (!fn) e.firstName = "Please enter your first name.";
     if (!sn) e.surname = "Please enter your surname.";
-    if (!form.july10 && !form.december) e.events = "Please choose at least one celebration.";
+    if (!form.july10 && !form.december && !form.declined) e.events = "Please choose a celebration, or let us know you can't attend.";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
