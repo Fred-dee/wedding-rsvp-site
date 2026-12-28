@@ -1,11 +1,11 @@
-import {useEffect, useState} from "react";
+import {Fragment, useEffect, useState} from "react";
 import {Menu, X} from "lucide-react";
 import {Monogram, Star} from "@/components/Ornaments";
+import {GUEST_EVENTS, isInvited} from "@/lib/invite";
 
 const LINKS = [
   ["story", "Story"],
-  ["details", "Details"],
-  ["faq", "FAQ"],
+  ...(isInvited ? [["details", "Details"], ["faq", "FAQ"]] : []),
 ];
 
 export const Nav = () => {
@@ -30,7 +30,7 @@ export const Nav = () => {
             <a key={id} href={`#${id}`} className="nav-link" data-testid={`nav-${id}-link`}>{label}</a>
           ))}
         </div>
-        <a href="#rsvp" className="nav-link nav-cta" onClick={() => setOpen(false)} data-testid="nav-rsvp-link">RSVP</a>
+        {isInvited && <a href="#rsvp" className="nav-link nav-cta" onClick={() => setOpen(false)} data-testid="nav-rsvp-link">RSVP</a>}
         <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-menu"
           aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)} data-testid="nav-menu-button">
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -51,9 +51,16 @@ export const Footer = () => (
   <footer className="footer" data-testid="site-footer">
     <Monogram size={52} />
     <p className="footer-line">With love, Fred &amp; Jamie</p>
-    <p className="footer-dates">
-      July 10, 2027 <Star className="inline mx-2 text-[var(--ember)]" size={10} /> December 2027
-    </p>
+    {isInvited && (
+      <p className="footer-dates">
+        {GUEST_EVENTS.map((ev, i) => (
+          <Fragment key={ev.key}>
+            {i > 0 && <Star className="inline mx-2 text-[var(--ember)]" size={10} />}
+            {ev.label}
+          </Fragment>
+        ))}
+      </p>
+    )}
     <p className="footer-fin">— fin —</p>
   </footer>
 );

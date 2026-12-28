@@ -1,4 +1,5 @@
-import {COUPLE, EVENTS} from "@/config";
+import {COUPLE} from "@/config";
+import {GUEST_EVENTS} from "@/lib/invite";
 import {Chapter, Reveal} from "@/components/Ornaments";
 import {EventDetails} from "@/components/EventDetails";
 import {useEventHash} from "@/hooks/useEventHash";
@@ -51,9 +52,9 @@ export const Celebrations = () => {
   const { openKey, open, close } = useEventHash();
   return (
     <section id="details" className="section" data-testid="details-section">
-      <Chapter number="III" kanji="第三章" title="The Celebrations" id="details" />
-      <div className="cards">
-        {EVENTS.map((ev, i) => (
+      <Chapter number="III" kanji="第三章" title={GUEST_EVENTS.length > 1 ? "The Celebrations" : "The Celebration"} id="details" />
+      <div className={`cards ${GUEST_EVENTS.length === 1 ? "is-single" : ""}`}>
+        {GUEST_EVENTS.map((ev, i) => (
           <Reveal key={ev.key} delay={i * 0.12}><EventCard ev={ev} open={openKey === ev.key} onOpenChange={(o) => (o ? open(ev.key) : close())} /></Reveal>
         ))}
       </div>

@@ -3,6 +3,7 @@ import {motion, useScroll, useTransform} from "framer-motion";
 import {COUPLE} from "@/config";
 import {Petal, Star} from "@/components/Ornaments";
 import {HeroFrame} from "@/components/HeroFrame";
+import {isInvited} from "@/lib/invite";
 
 const ease = [0.22, 1, 0.36, 1];
 /*const PETALS = [
@@ -53,10 +54,13 @@ export const Hero = () => {
             <Star className="text-[var(--ember)] shrink-0 mt-1.5" size={12} />
             <p data-testid="hero-welcome-line">Two stories, one new chapter. We would love for you to be part of it.</p>
           </motion.div>
-          <motion.a href="#rsvp" className="btn-primary mt-10" data-testid="hero-rsvp-link"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}>
-            RSVP <span aria-hidden="true">→</span>
-          </motion.a>
+          <motion.div className="mt-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}>
+            {isInvited ? (
+              <a href="#rsvp" className="btn-primary" data-testid="hero-rsvp-link">RSVP <span aria-hidden="true">→</span></a>
+            ) : (
+              <p className="notice max-w-md" data-testid="invite-needed">Please open the link from your invitation to see the details and RSVP.</p>
+            )}
+          </motion.div>
         </motion.div>
         <HeroFrame progress={scrollYProgress} />
       </div>

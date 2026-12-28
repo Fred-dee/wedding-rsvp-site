@@ -34,9 +34,12 @@ function findRow_(sh, key) {
   return -1;
 }
 
+// true = attending, false = declined, null = never asked (blank in the sheet).
+function choice_(v) { return typeof v === 'boolean' ? v : null; }
+
 function readChoices_(sh, row) {
   const v = sh.getRange(row, 3, 1, 2).getValues()[0];
-  return { july10: v[0] === true, december: v[1] === true };
+  return { july10: choice_(v[0]), december: choice_(v[1]) };
 }
 
 // Stores text literally, so a name starting with "=" (or similar) can't run as a formula.
@@ -60,7 +63,8 @@ function doGet(e) {
 }
 
 /**
- * Saves an RSVP. Both events false means the guest can't attend.
+ * Saves an RSVP. The site sends only the events on the guest's invitation link: true is
+ * attending, false is declined. An event that isn't sent stays blank, or keeps its saved answer.
  * Contact and dietary details are optional; left blank on an update, the saved ones are kept.
  * Returns status "created", "updated", "duplicate" (with the existing choices) or "error".
  */
@@ -69,8 +73,9 @@ function doPost(e) {
   const first = clean_(p.firstName);
   const last = clean_(p.surname);
   if (!first || !last) return json_({ status: 'error', message: 'First name and surname are required.' });
-  const july10 = p.july10 === true;
-  const december = p.december === true;
+  const july10 = choice_(p.july10);
+  const december = choice_(p.december);
+  if (july10 === null && december === null) return json_({ status: 'error', message: 'An answer is required.' });
   const contact = detail_(p.contact, 120);
   const dietary = detail_(p.dietary, 500);
 
@@ -83,12 +88,13 @@ function doPost(e) {
     const row = findRow_(sh, key);
     const now = new Date();
     if (row < 0) {
-      sh.appendRow([text_(first), text_(last), july10, december, text_(key), now, now, contact, dietary]);
+      sh.appendRow([text_(first), text_(last), july10 === null ? '' : july10, december === null ? '' : december, text_(key), now, now, contact, dietary]);
       SpreadsheetApp.flush();
       return json_({ status: 'created' });
     }
     if (p.confirmUpdate !== true) return json_({ status: 'duplicate', existing: readChoices_(sh, row) });
-    sh.getRange(row, 3, 1, 2).setValues([[july10, december]]);
+    if (july10 !== null) sh.getRange(row, 3).setValue(july10);
+    if (december !== null) sh.getRange(row, 4).setValue(december);
     sh.getRange(row, 7).setValue(now);
     if (contact) sh.getRange(row, CONTACT_COL).setValue(contact);
     if (dietary) sh.getRange(row, DIETARY_COL).setValue(dietary);

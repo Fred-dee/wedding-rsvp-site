@@ -78,10 +78,21 @@ export const EVENTS = [
   },
 ];
 
+// One invitation link per group: <site address>/?invite=<code>
+// Each link shows, and takes RSVPs for, only the events listed. Changing a code
+// breaks links already sent. The plain address asks guests to use their link.
+export const INVITES = [
+  { code: "mfmkm7wb5k", events: ["july10", "december"] },
+  { code: "s9qaps3ndh", events: ["july10"] },
+  { code: "jd5nnh96r9", events: ["december"] },
+];
+
+// `events` is optional: it limits a question to guests invited to those events.
+// Any answer that names one celebration needs it.
 export const FAQS = [
   { q: "Can I change my RSVP later?", a: "Yes. Enter the same name in the RSVP form, and we will find your response so you can update it." },
   { q: "Can I bring a plus-one?", a: "Please note we have sent invitations to all guests individually. Should you wish to bring a plus-one, please contact us" },
-  { q: "Are children welcome?", a: "Kids above 12 years of age are welcome to the celebration on the 10th of July, please reach out to us directly so we can account for the children" },
-  { q: "What should I wear?", a: "Please see the dress code on each celebration's card." },
+  { events: ["july10"], q: "Are children welcome?", a: "Kids above 12 years of age are welcome to the celebration on the 10th of July, please reach out to us directly so we can account for the children" },
+  { q: "What should I wear?", a: "Please see the dress code in the celebration details above." },
   { q: "Do you have a gift registry?", a: "We are very fortunate to have most of what we need. If you do wish to gift us, a monetary donation would be appreciated." },
 ];

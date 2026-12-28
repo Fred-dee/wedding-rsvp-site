@@ -1,14 +1,17 @@
 import {motion} from "framer-motion";
 import {Loader2} from "lucide-react";
-import {EVENTS} from "@/config";
+import {GUEST_EVENTS} from "@/lib/invite";
 import {EventOption, Field, Notice} from "@/components/FormParts";
 import {DuplicatePrompt} from "@/components/DuplicatePrompt";
 
+const CONTACT_HINT = GUEST_EVENTS.some((ev) => ev.key === "december" && !ev.date)
+  ? "So we can send you the December date and any changes."
+  : "So we can let you know about any changes.";
 const DECLINE = { key: "declined", label: "Sorry, I can't attend", note: "We will miss you" };
 
 export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit, isUpdate }) => {
   const busy = phase === "submitting";
-  const attending = EVENTS.some((ev) => form[ev.key]);
+  const attending = GUEST_EVENTS.some((ev) => form[ev.key]);
   const onSubmit = (e) => {
     e.preventDefault();
     submit(isUpdate);
@@ -30,7 +33,7 @@ export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit
       <fieldset className="mt-2">
         <legend className="field-label mb-4">Will you join us?</legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          {EVENTS.map((ev) => (
+          {GUEST_EVENTS.map((ev) => (
             <EventOption key={ev.key} ev={ev} checked={form[ev.key]} onChange={update} />
           ))}
           <div className="sm:col-span-2">
@@ -44,7 +47,7 @@ export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit
         <div className="mt-10" data-testid="rsvp-guest-details">
           <div className="grid gap-6 sm:grid-cols-2">
             <Field id="contact" label="Phone or email" value={form.contact} onChange={update} optional maxLength={120}
-              hint="So we can send you the December date and any changes." />
+              hint={CONTACT_HINT} />
             <Field id="dietary" label="Dietary needs" value={form.dietary} onChange={update} optional maxLength={500} autoComplete="off"
               hint="Allergies, vegetarian, halal…" />
           </div>

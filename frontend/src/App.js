@@ -8,6 +8,7 @@ import {Story} from "@/components/Story";
 import {Celebrations} from "@/components/Celebrations";
 import {Faq} from "@/components/Faq";
 import {RsvpSection} from "@/components/RsvpSection";
+import {isInvited} from "@/lib/invite";
 
 function useSmoothScroll() {
   useEffect(() => {
@@ -47,9 +48,13 @@ function App() {
         <Hero />
         <Marquee />
         <Story />
-        <Celebrations />
-        <Faq />
-        <RsvpSection />
+        {isInvited && (
+          <>
+            <Celebrations />
+            <Faq />
+            <RsvpSection />
+          </>
+        )}
       </main>
       <Footer />
     </div>

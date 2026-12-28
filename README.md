@@ -14,7 +14,7 @@ This is a responsive, single-page wedding RSVP website built to provide an elega
   - **Hero**: A beautiful intro with a photo frame of the couple and subtle ornaments.
   - **Our Story / Gallery**: Three framed photos with captions.
   - **Celebrations**: A card per event with time, venue and dress code, with a clickable address and an add-to-calendar button once those details are set.
-  - **More details**: A pop-up per event with its own schedule and travel notes, which can be shared directly by adding `#july10` or `#december` to the site address.
+  - **More details**: A pop-up per event with its own schedule and travel notes, which can be shared directly by adding `#july10` or `#december` to the end of an invitation link.
   - **FAQ**.
   - **RSVP Form**:
     - Users can RSVP by submitting their first name, last name, and event attendance preferences, or by letting the couple know they can't attend.
@@ -111,6 +111,16 @@ The current structure reflects the separation of concerns with clearly defined m
 ### Editing the Content
 
 Story photos and captions, event details, the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Photo files go in `frontend/public`, which is published: use web-sized copies with location data removed, and keep originals in the git-ignored `photos-original/` folder. Text in `[square brackets]` is a placeholder to replace.
+
+---
+
+### Invitation Links
+
+Each group of guests has its own link, `<site address>/?invite=<code>`, which shows and takes RSVPs for only the events that group is invited to. The codes and their events are in `INVITES` in `frontend/src/config.js`. Without a valid code, the site shows the story and asks guests to open the link from their invitation.
+
+The links hide events on the page only: both events and all codes can still be found in the site's code. A link also works for anyone it is forwarded to.
+
+In components, use `GUEST_EVENTS` from `frontend/src/lib/invite.js` rather than `EVENTS`, so guests don't see an event they aren't invited to.
 
 ---
 
