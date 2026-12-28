@@ -3,6 +3,15 @@ export const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzP78quqbe
 
 export const COUPLE = { first: "Fred", second: "Jamie" };
 
+// The "Our Story" photos, in order. Files live in frontend/public. Use web-sized
+// copies without location data: everything in that folder is published.
+//   position   which part to keep when the photo is cropped, e.g. "top" or "center"
+export const STORY = [
+  { src: "story-first-date.jpg", alt: "Fred and Jamie taking a selfie in a car", caption: "Our first date", position: "top" },
+  { src: "story-wedding.jpg", alt: "Fred and Jamie smiling, dressed up for a wedding", caption: "Dressed for a wedding", position: "center" },
+  { src: "story-goofy.jpg", alt: "Fred and Jamie laughing in a garden, one of them kicking a foot towards the camera", caption: "Never too serious", position: "center" },
+];
+
 // ---------------------------------------------------------------------------
 // Everything in [square brackets] below is a placeholder: replace it with the
 // real details. Nothing outside this file needs to change.

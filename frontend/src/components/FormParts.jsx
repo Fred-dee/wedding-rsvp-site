@@ -1,13 +1,15 @@
 import {Check} from "lucide-react";
 
-export const Field = ({ id, label, value, error, onChange, autoComplete }) => (
+export const Field = ({ id, label, value, error, onChange, autoComplete, optional = false, hint, maxLength }) => (
   <div>
-    <label htmlFor={id} className="field-label">{label} <span className="text-[var(--ember-ink)]">*</span></label>
+    <label htmlFor={id} className="field-label">{label} {optional ? "(optional)" : <span className="text-[var(--ember-ink)]">*</span>}</label>
     <input
       id={id}
       name={id}
       type="text"
-      required
+      required={!optional}
+      maxLength={maxLength}
+      aria-describedby={hint ? `${id}-hint` : undefined}
       autoComplete={autoComplete}
       value={value}
       aria-invalid={!!error}
@@ -15,6 +17,7 @@ export const Field = ({ id, label, value, error, onChange, autoComplete }) => (
       className={`field-input ${error ? "is-invalid" : ""}`}
       data-testid={`rsvp-${id}-input`}
     />
+    {hint && <p id={`${id}-hint`} className="field-hint">{hint}</p>}
     {error && <p className="field-error" role="alert" data-testid={`rsvp-${id}-error`}>{error}</p>}
   </div>
 );

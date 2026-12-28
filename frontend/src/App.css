@@ -132,6 +132,7 @@ html.lenis, html.lenis body { height: auto; }
     radial-gradient(circle at 70% 85%, rgba(30, 58, 138, 0.1), transparent 60%),
     var(--paper-deep);
 }
+.frame-inner.has-photo { border: 0; overflow: hidden; }
 .frame-inner.arch { border-radius: 999px 999px 4px 4px; }
 .frame-label { font-family: var(--serif-display); font-style: italic; font-size: 1.25rem; color: var(--royal); }
 .frame-hint { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-soft); }
@@ -270,6 +271,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .field-input:focus { outline: none; border-bottom-color: var(--ember); background: rgba(194, 86, 27, 0.04); }
 .field-input.is-invalid { border-bottom-color: #b42318; }
+.field-hint { color: var(--ink-soft); font-size: 0.92rem; font-style: italic; margin-top: 0.5rem; }
 .field-error { color: #a1241b; font-size: 0.9rem; font-style: italic; margin-top: 0.5rem; }
 .lookup-line { min-height: 2.25rem; padding-top: 0.9rem; font-style: italic; font-size: 0.95rem; color: var(--ink-soft); }
 

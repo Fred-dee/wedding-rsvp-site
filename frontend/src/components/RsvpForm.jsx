@@ -8,6 +8,7 @@ const DECLINE = { key: "declined", label: "Sorry, I can't attend", note: "We wil
 
 export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit, isUpdate }) => {
   const busy = phase === "submitting";
+  const attending = EVENTS.some((ev) => form[ev.key]);
   const onSubmit = (e) => {
     e.preventDefault();
     submit(isUpdate);
@@ -38,6 +39,18 @@ export const RsvpForm = ({ form, errors, lookup, phase, existing, update, submit
         </div>
         {errors.events && <p className="field-error" role="alert" data-testid="rsvp-events-error">{errors.events}</p>}
       </fieldset>
+
+      {attending && (
+        <div className="mt-10" data-testid="rsvp-guest-details">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Field id="contact" label="Phone or email" value={form.contact} onChange={update} optional maxLength={120}
+              hint="So we can send you the December date and any changes." />
+            <Field id="dietary" label="Dietary needs" value={form.dietary} onChange={update} optional maxLength={500} autoComplete="off"
+              hint="Allergies, vegetarian, halal…" />
+          </div>
+          {isUpdate && <p className="field-hint" data-testid="rsvp-keep-details-hint">Leave blank to keep what you sent before.</p>}
+        </div>
+      )}
 
       {phase === "duplicate" && <DuplicatePrompt existing={existing} onConfirm={() => submit(true)} />}
       {phase === "error" && <Notice testId="rsvp-error-message" tone="error">Something went wrong, please try again.</Notice>}

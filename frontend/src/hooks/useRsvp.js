@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {EVENTS} from "@/config";
 import {isConnected, lookupRsvp, submitRsvp} from "@/lib/rsvpApi";
 
-const EMPTY = { firstName: "", surname: "", july10: false, december: false, declined: false };
+const EMPTY = { firstName: "", surname: "", july10: false, december: false, declined: false, contact: "", dietary: "" };
 
 export function useRsvp() {
   const [form, setForm] = useState(EMPTY);
@@ -65,14 +65,25 @@ export function useRsvp() {
     if (!validate()) return;
     if (!connected) return setPhase("offline");
     setPhase("submitting");
+    const attending = EVENTS.some((ev) => form[ev.key]);
     try {
-      const d = await submitRsvp({ firstName: fn, surname: sn, july10: form.july10, december: form.december, confirmUpdate });
+      const d = await submitRsvp({
+        firstName: fn,
+        surname: sn,
+        july10: form.july10,
+        december: form.december,
+        contact: attending ? form.contact.trim() : "",
+        dietary: attending ? form.dietary.trim() : "",
+        confirmUpdate,
+      });
       if (d?.status === "duplicate") {
         setExisting(d?.existing ?? {});
         setPhase("duplicate");
       } else if (d?.status === "created" || d?.status === "updated") {
         const events = EVENTS.filter((ev) => form[ev.key]).map((ev) => ev.full);
         setResult({ type: d.status, name: `${fn} ${sn}`, events });
+        // Private details never stay on screen for the next guest using this device.
+        setForm((f) => ({ ...f, contact: "", dietary: "" }));
         setPhase("success");
       } else setPhase("error");
     } catch {

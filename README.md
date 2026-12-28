@@ -12,12 +12,13 @@ This is a responsive, single-page wedding RSVP website built to provide an elega
 - Built with **React** and styled using **Tailwind CSS** for a modern and responsive user interface.
 - Key sections:
   - **Hero**: A beautiful intro with a photo frame of the couple and subtle ornaments.
-  - **Our Story / Gallery**: Placeholder slots for story photos with captions.
+  - **Our Story / Gallery**: Three framed photos with captions.
   - **Celebrations**: A card per event with time, venue and dress code, with a clickable address and an add-to-calendar button once those details are set.
   - **More details**: A pop-up per event with its own schedule and travel notes, which can be shared directly by adding `#july10` or `#december` to the site address.
   - **FAQ**.
   - **RSVP Form**:
     - Users can RSVP by submitting their first name, last name, and event attendance preferences, or by letting the couple know they can't attend.
+    - Attending guests can add a phone number or email and dietary needs. Both are optional and are never shown back on the site.
     - Guests can prefill their previous responses using an automatic look-up system.
     - Error handling for invalid inputs or missing selections.
     - Real-time form feedback with clear inline messages, duplicate prompts, and confirmation messages.
@@ -109,7 +110,7 @@ The current structure reflects the separation of concerns with clearly defined m
 
 ### Editing the Content
 
-Event details, the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Text in `[square brackets]` is a placeholder to replace.
+Story photos and captions, event details, the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Photo files go in `frontend/public`, which is published: use web-sized copies with location data removed, and keep originals in the git-ignored `photos-original/` folder. Text in `[square brackets]` is a placeholder to replace.
 
 ---
 
