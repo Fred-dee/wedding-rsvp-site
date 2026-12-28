@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {EVENTS} from "@/config";
+import {GUEST_EVENTS} from "@/lib/invite";
 
-const keyFromHash = () => EVENTS.find((ev) => `#${ev.key}` === window.location.hash)?.key ?? null;
+const keyFromHash = () => GUEST_EVENTS.find((ev) => `#${ev.key}` === window.location.hash)?.key ?? null;
 
 // Keeps the open event in the URL (#july10), so it can be shared and Back closes it.
 export function useEventHash() {

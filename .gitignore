@@ -79,3 +79,7 @@ agenthub/agents/youtube/db
 memory/
 
 plan/
+# Full-size photo originals (may contain location data)
+photos-original/
+
+.claude

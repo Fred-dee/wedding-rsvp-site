@@ -27,7 +27,6 @@ export const HeroFrame = ({progress}) => {
                         className="absolute inset-0 w-full h-full object-cover rounded-[999px_999px_4px_4px]"
                     />
                 </div>
-                <figcaption className="hero-frame-cap">Frontispiece</figcaption>
             </motion.figure>
             <div className="hero-frame-shadow" aria-hidden="true"/>
         </motion.div>

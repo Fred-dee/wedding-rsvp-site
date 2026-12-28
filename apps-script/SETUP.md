@@ -74,9 +74,13 @@ This document provides step-by-step instructions to set up the backend for the F
 
 A tab called **RSVPs** is created automatically on the first request. One row per guest; names are matched ignoring capitals and extra spaces.
 
-If you edit the script later, use **Deploy → Manage deployments → Edit → New version** so the same URL keeps working.
+If you edit the script later, use **Deploy → Manage deployments → Edit → New version** so the same URL keeps working. Update the script **before** publishing a site version that sends new fields, or the old script will ignore them.
+
+In the two event columns, **TRUE** means attending, **FALSE** means declined and **blank** means the guest's invitation link didn't include that event.
+
+**Contact** and **Dietary** are optional and saved in columns H and I (added automatically to an existing sheet). The site never shows them back, because anyone can look up a name. If a returning guest leaves them blank, the saved details are kept.
 
 ## API
-- `GET ?firstName=..&surname=..` → `{ found, july10, december }`
-- `POST` (body as `text/plain;charset=utf-8` JSON `{ firstName, surname, july10, december, confirmUpdate }`)
+- `GET ?firstName=..&surname=..` → `{ found, july10, december }` (`null` = not asked)
+- `POST` (body as `text/plain;charset=utf-8` JSON `{ firstName, surname, july10, december, contact, dietary, confirmUpdate }`; leave out events the guest isn't invited to)
   → `{ status: "created" }`, `{ status: "updated" }` or `{ status: "duplicate", existing: { july10, december } }`

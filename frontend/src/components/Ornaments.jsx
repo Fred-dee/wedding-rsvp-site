@@ -23,7 +23,7 @@ export const Monogram = ({ size = 40 }) => (
   </svg>
 );
 
-export const Chapter = ({ number, kanji, title, id }) => (
+export const Chapter = ({ number, kanji, title, id, note }) => (
   <motion.header
     className="chapter"
     initial={{ opacity: 0, y: 24 }}
@@ -40,6 +40,7 @@ export const Chapter = ({ number, kanji, title, id }) => (
       Chapter {number} <span className="kanji">{kanji}</span>
     </p>
     <h2 className="chapter-title" data-testid={`${id}-chapter-title`}>{title}</h2>
+    {note && <p className="chapter-note" data-testid={`${id}-chapter-note`}>{note}</p>}
   </motion.header>
 );
 
