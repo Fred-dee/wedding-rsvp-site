@@ -111,6 +111,11 @@ html.lenis, html.lenis body { height: auto; }
   font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--ink-soft); font-style: italic;
 }
 
+.hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+@media (min-width: 640px) { .hero-cta { flex-direction: row; align-items: center; gap: 1.75rem; } }
+.rsvp-by { font-style: italic; font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); }
+.rsvp-by strong { font-weight: 500; color: var(--royal); }
+
 .hero-frame-wrap { perspective: 1200px; justify-self: center; width: min(100%, 420px); position: relative; }
 .hero-frame {
   position: relative; background: #fbf6ec; padding: 14px;
@@ -184,6 +189,7 @@ html.lenis, html.lenis body { height: auto; }
 .chapter-rule span { height: 1px; width: min(140px, 22vw); background: var(--line); }
 .chapter-label { font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ember-ink); }
 .chapter-title { font-family: var(--serif-display); font-style: italic; font-weight: 400; color: var(--royal); font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.05; margin-top: 0.75rem; }
+.chapter-note { max-width: 34rem; margin: 1.5rem auto 0; font-style: italic; font-size: 1.15rem; line-height: 1.6; color: var(--ink-soft); }
 
 /* Story plates */
 .plates { display: grid; gap: 3.5rem; grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }

@@ -110,7 +110,7 @@ The current structure reflects the separation of concerns with clearly defined m
 
 ### Editing the Content
 
-Story photos and captions, event details, the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Photo files go in `frontend/public`, which is published: use web-sized copies with location data removed, and keep originals in the git-ignored `photos-original/` folder. Text in `[square brackets]` is a placeholder to replace.
+Story photos and captions, event details, the RSVP-by date (`RSVP_BY`), the schedule, travel notes and FAQs all live in `frontend/src/config.js`. Photo files go in `frontend/public`, which is published: use web-sized copies with location data removed, and keep originals in the git-ignored `photos-original/` folder. Text in `[square brackets]` is a placeholder to replace.
 
 ---
 

@@ -1,6 +1,6 @@
 import {useRef} from "react";
 import {motion, useScroll, useTransform} from "framer-motion";
-import {COUPLE} from "@/config";
+import {COUPLE, RSVP_BY} from "@/config";
 import {Petal, Star} from "@/components/Ornaments";
 import {HeroFrame} from "@/components/HeroFrame";
 import {isInvited} from "@/lib/invite";
@@ -56,7 +56,10 @@ export const Hero = () => {
           </motion.div>
           <motion.div className="mt-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }}>
             {isInvited ? (
-              <a href="#rsvp" className="btn-primary" data-testid="hero-rsvp-link">RSVP <span aria-hidden="true">→</span></a>
+              <div className="hero-cta">
+                <a href="#rsvp" className="btn-primary" data-testid="hero-rsvp-link">RSVP <span aria-hidden="true">→</span></a>
+                {RSVP_BY && <p className="rsvp-by" data-testid="hero-rsvp-by">Kindly RSVP by <strong>{RSVP_BY}</strong></p>}
+              </div>
             ) : (
               <p className="notice max-w-md" data-testid="invite-needed">Please open the link from your invitation to see the details and RSVP.</p>
             )}

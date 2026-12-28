@@ -1,7 +1,13 @@
 // Paste your Google Apps Script Web App URL here (ends in /exec)
-export const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzP78quqbeUPYaq-NndDtkegRLDceTG9eKux21m9_l553llDZySuoiHzZsO6yaqLAK9/exec";
+export const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwmraDsi-da9UhKcob9KmQ-TasknURFg24wwBBZy49SY94c3xvhamDSTPdIlu35J_ll/exec";
 
 export const COUPLE = { first: "Fred", second: "Jamie" };
+
+// Shown by the hero's RSVP button, or "" to hide it. The form stays open after this date.
+export const RSVP_BY = "March 31, 2027";
+
+// Shown under the celebrations heading, or "" to hide it.
+export const UPDATES_NOTE = "We will update this page as details are confirmed, so please keep your invitation link and check back from time to time.";
 
 // The "Our Story" photos, in order. Files live in frontend/public. Use web-sized
 // copies without location data: everything in that folder is published.
@@ -37,7 +43,7 @@ export const EVENTS = [
     time: "13:00 SAST",
     venue: "Dilapisho Family Home",
     address: "34 Bornite Rd, Carletonville, 2499, Gauteng, South Africa",
-    dressCode: "Cultural Traditional Attire",
+    dressCode: "Cultural Traditional Attire/Black tie",
     mapUrl: "https://maps.app.goo.gl/1LBbKgpyNYdHbxon9",
     schedule: [
       { time: "[Time]", title: "[Guests arrive]", text: "[A short note for guests]" },
@@ -46,6 +52,10 @@ export const EVENTS = [
       { time: "[Time]", title: "[Dinner]", text: "[A short note for guests]" },
     ],
     travel: [
+      {
+        title: "Transport note",
+        text: "Please note that ride-hailing services like Uber may be limited or unreliable to and from the ceremony venue. To ensure a smooth journey, we recommend planning ahead by renting a vehicle, booking nearby accommodation, or arranging a ride-share with local guests."
+      },
       { title: "Getting there", text: "[Directions, nearest airport or station]", links: [] },
       { title: "Parking", text: "[Where to park, and any drop-off point]", links: [] },
       { title: "Where to stay", text: "[Suggested places to stay near the venue]", links: [] },
@@ -62,7 +72,7 @@ export const EVENTS = [
     time: "[Time to be confirmed]",
     venue: "Valverde Eco Hotel",
     address: "Valverde Eco Hotel",
-    dressCode: "Suit & Tie",
+    dressCode: "Black tie",
     mapUrl: "https://maps.app.goo.gl/fGYjpQiXLjLNVMty5",
     schedule: [
       { time: "[Time]", title: "[Guests arrive]", text: "[A short note for guests]" },
@@ -71,6 +81,10 @@ export const EVENTS = [
       { time: "[Time]", title: "[Dinner]", text: "[A short note for guests]" },
     ],
     travel: [
+      {
+        title: "Transport note",
+        text: "Please note that ride-hailing services like Uber may be limited or unreliable to and from the ceremony venue. To ensure a smooth journey, we recommend planning ahead by renting a vehicle, booking nearby accommodation, or arranging a ride-share with local guests."
+      },
       { title: "Getting there", text: "[Directions, nearest airport or station]", links: [] },
       { title: "Parking", text: "[Where to park, and any drop-off point]", links: [] },
       { title: "Where to stay", text: "[Suggested places to stay near the venue]", links: [] },
